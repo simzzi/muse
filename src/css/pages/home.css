@@ -1,0 +1,181 @@
+/* pages/home.css */
+
+/* ─── Header ─── */
+
+.home__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--page-padding);
+  padding-top: calc(var(--space-3) + var(--safe-area-top));
+  background: var(--surface);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+}
+
+.home__logo {
+  height: 1.25rem;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.home__date {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  line-height: 1rem;
+}
+
+/* ─── Body ─── */
+
+.home__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--page-padding);
+  padding-bottom: calc(var(--bottom-nav-height) + var(--safe-area-bottom) + var(--space-3));
+}
+
+/* ─── Greeting ─── */
+
+.home__greeting-sub {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-1);
+  line-height: var(--line-height-normal);
+}
+
+.home__greeting-title {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+  color: var(--text);
+  line-height: var(--line-height-tight);
+}
+
+/* ─── CTA Card ─── */
+
+.home__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-3);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--transition);
+}
+
+.home__cta:active {
+  opacity: 0.85;
+}
+
+.home__cta-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.home__cta-eyebrow {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-semibold);
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.375rem;
+  line-height: 1rem;
+}
+
+.home__cta-title {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  color: var(--surface);
+  line-height: var(--line-height-tight);
+}
+
+.home__cta-sub {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: var(--space-1);
+  line-height: var(--line-height-relaxed);
+}
+
+.home__cta-icon {
+  font-size: 2rem;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1;
+  flex-shrink: 0;
+  margin-left: var(--space-2);
+}
+
+/* ─── Section ─── */
+
+.home__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.home__section-title {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text);
+  line-height: var(--line-height-tight);
+}
+
+/* ─── Category Chips ─── */
+
+.home__chips {
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  padding-bottom: 0.25rem;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.home__chips::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Card List ─── */
+
+.home__card-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ─── Home Card Variant ─── */
+
+.card--home {
+  width: 100%;
+}
+
+.card--home .card__image-wrap {
+  height: 11rem;
+}
+
+.card--home .card__heart {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card--home .card__heart svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ─── Image Placeholder (홈 카드 전용 크기 재정의) ─── */
+
+.card--home .card__img-placeholder {
+  font-size: 3.5rem;
+}

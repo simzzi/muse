@@ -1,0 +1,178 @@
+/* layout.css */
+
+/* ─── App Container ─── */
+
+.app {
+  position: relative;
+  width: 100%;
+  max-width: var(--app-max-width);
+  min-height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* 데스크탑: 좌우 경계선 */
+@media (min-width: 390px) {
+  .app {
+    box-shadow: 0 0 0 1px var(--border);
+  }
+}
+
+/* ─── Page ─── */
+
+.page {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+  z-index: var(--z-page);
+}
+
+.page--active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 슬라이드 전환: 오른쪽에서 진입 */
+.page--slide-enter {
+  opacity: 1;
+  transform: translateX(100%);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.page--slide-enter-active {
+  transform: translateX(0);
+}
+
+/* 슬라이드 전환: 왼쪽으로 퇴장 */
+.page--slide-exit {
+  opacity: 1;
+  transform: translateX(0);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.page--slide-exit-active {
+  transform: translateX(-30%);
+  opacity: 0.6;
+}
+
+/* ─── Page Body (스크롤 영역) ─── */
+
+.page__body {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--page-padding);
+  padding-bottom: var(--space-4);
+}
+
+/* Bottom Nav가 있는 페이지 — 하단 패딩 확보 */
+.page--has-nav .page__body {
+  padding-bottom: calc(var(--bottom-nav-height) + var(--safe-area-bottom) + var(--space-2));
+}
+
+/* ─── Bottom Navigation ─── */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--app-max-width);
+  height: calc(var(--bottom-nav-height) + var(--safe-area-bottom));
+  padding-bottom: var(--safe-area-bottom);
+  display: flex;
+  align-items: stretch;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  z-index: var(--z-bottom-nav);
+}
+
+/* ─── Modal Overlay ─── */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* ─── Bottom Sheet ─── */
+
+.bottom-sheet {
+  width: 100%;
+  max-width: var(--app-max-width);
+  background: var(--surface);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: var(--space-2) var(--page-padding) var(--space-3);
+  padding-bottom: calc(var(--space-3) + var(--safe-area-bottom));
+  transform: translateY(100%);
+  transition: transform var(--transition);
+}
+
+.bottom-sheet--open {
+  transform: translateY(0);
+}
+
+.bottom-sheet__handle {
+  width: 2.5rem;
+  height: 0.25rem;
+  background: var(--border);
+  border-radius: var(--radius-full);
+  margin: 0 auto var(--space-3);
+}
+
+.bottom-sheet__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-1);
+}
+
+.bottom-sheet__title {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text);
+  line-height: var(--line-height-tight);
+}
+
+.bottom-sheet__desc {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-3);
+}
+
+/* ─── Toast ─── */
+
+.toast {
+  position: fixed;
+  bottom: calc(var(--bottom-nav-height) + var(--safe-area-bottom) + var(--space-3));
+  left: 50%;
+  transform: translateX(-50%) translateY(0.5rem);
+  z-index: var(--z-toast);
+  background: var(--primary-dark);
+  color: var(--surface);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.toast--visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

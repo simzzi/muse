@@ -1,0 +1,95 @@
+/* pages/auth.css — 로그인 + 회원가입 공용 */
+
+/* ─── Auth Body ─── */
+
+.auth__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--page-padding);
+  padding-bottom: calc(var(--space-5) + var(--safe-area-bottom));
+}
+
+/* ─── Intro (제목 + 설명) ─── */
+
+.auth__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.auth__title {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-bold);
+  color: var(--text);
+  line-height: var(--line-height-tight);
+}
+
+.auth__subtitle {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ─── Form ─── */
+
+.auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ─── Divider (또는) ─── */
+
+.auth__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.auth__divider::before,
+.auth__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ─── Social (로그인: 1열 full-width) ─── */
+
+.auth__social {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ─── Link ─── */
+
+.auth__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ─── Social Row (회원가입: 2열) ─── */
+
+.auth__social-row {
+  display: flex;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.auth__social-row .btn--social,
+.auth__social-row .btn--kakao {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-caption);
+  overflow: hidden;
+}

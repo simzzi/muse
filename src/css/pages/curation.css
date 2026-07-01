@@ -1,0 +1,111 @@
+/* pages/curation.css */
+
+/* ─── Header ─── */
+
+.curation__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--page-padding);
+  padding-top: calc(var(--space-3) + var(--safe-area-top));
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: var(--z-header);
+}
+
+.curation__badge {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+}
+
+/* ─── Body ─── */
+
+.curation__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-3) var(--page-padding);
+  padding-bottom: 7rem;
+}
+
+/* ─── Intro ─── */
+
+.curation__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.curation__title {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+  color: var(--text);
+  line-height: var(--line-height-tight);
+}
+
+.curation__subtitle {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ─── Section ─── */
+
+.curation__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.curation__step-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--text);
+  line-height: var(--line-height-normal);
+}
+
+/* ─── Mood Grid (2×2) ─── */
+
+.curation__mood-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+}
+
+/* ─── Companion Grid (3열) ─── */
+
+.curation__companion-grid {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.curation__companion-grid .companion-card {
+  flex: 1;
+}
+
+/* ─── Footer (sticky) ─── */
+
+.curation__footer {
+  position: sticky;
+  bottom: 0;
+  padding: var(--space-2) var(--page-padding);
+  padding-bottom: calc(var(--space-2) + var(--safe-area-bottom));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+/* Generate 버튼 비활성 상태 */
+.curation__footer .btn:disabled {
+  background: var(--border);
+  color: var(--text-placeholder);
+  cursor: not-allowed;
+  opacity: 1;
+}

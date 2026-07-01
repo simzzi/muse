@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAFAF8" />
+  <title>MUSE</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+  <!-- Pretendard Variable CDN -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+
+  <!-- JejuMyeongjo (온보딩 헤드라인) -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Jeju+Myeongjo&display=swap" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="src/css/reset.css" />
+  <link rel="stylesheet" href="src/css/variables.css" />
+  <link rel="stylesheet" href="src/css/common.css" />
+  <link rel="stylesheet" href="src/css/layout.css" />
+  <link rel="stylesheet" href="src/css/animation.css" />
+  <link rel="stylesheet" href="src/css/components.css" />
+  <link rel="stylesheet" href="src/css/pages/onboarding.css" />
+  <link rel="stylesheet" href="src/css/pages/auth.css" />
+  <link rel="stylesheet" href="src/css/pages/home.css" />
+  <link rel="stylesheet" href="src/css/pages/curation.css" />
+  <link rel="stylesheet" href="src/css/pages/recommendation.css" />
+  <link rel="stylesheet" href="src/css/pages/detail.css" />
+  <link rel="stylesheet" href="src/css/pages/saved.css" />
+  <link rel="stylesheet" href="src/css/pages/mypage.css" />
+</head>
+<body>
+  <div id="app" class="app">
+
+    <!-- 페이지 컨테이너: router가 여기에 innerHTML 교체 -->
+    <main id="page-container"></main>
+
+    <!-- Bottom Navigation (공통 persistent) -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="하단 탭 메뉴" hidden>
+      <button class="bottom-nav__tab" type="button" data-tab="home" aria-label="홈">
+        <svg class="bottom-nav__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 9.5L10 3.5L17 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5 8.5V16.5H8.5V12.5H11.5V16.5H15V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="bottom-nav__label">홈</span>
+      </button>
+      <button class="bottom-nav__tab" type="button" data-tab="mood" aria-label="추천">
+        <svg class="bottom-nav__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 6.5L11.2 9.5H14L11.5 11.3L12.5 14.5L10 12.5L7.5 14.5L8.5 11.3L6 9.5H8.8L10 6.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+        <span class="bottom-nav__label">추천</span>
+      </button>
+      <button class="bottom-nav__tab" type="button" data-tab="saved" aria-label="저장">
+        <svg class="bottom-nav__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 2.5H15C15.28 2.5 15.5 2.72 15.5 3V17.5L10 14.5L4.5 17.5V3C4.5 2.72 4.72 2.5 5 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="bottom-nav__label">저장</span>
+      </button>
+      <button class="bottom-nav__tab" type="button" data-tab="profile" aria-label="마이">
+        <svg class="bottom-nav__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="6.5" r="3" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M3.5 17.5C3.5 14.46 6.46 12 10 12C13.54 12 16.5 14.46 16.5 17.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="bottom-nav__label">마이</span>
+      </button>
+    </nav>
+
+    <!-- Share Modal (공통 persistent) -->
+    <div class="modal-overlay" id="modal-share" role="dialog" aria-modal="true" aria-label="공유하기" hidden>
+      <div class="bottom-sheet" id="bottom-sheet-share">
+        <div class="bottom-sheet__handle" aria-hidden="true"></div>
+        <div class="bottom-sheet__header">
+          <h2 class="bottom-sheet__title">공유하기</h2>
+          <button class="btn btn--icon" type="button" id="btn-close-share" aria-label="닫기">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 3L13 13M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <p class="bottom-sheet__desc">오늘의 MUSE 큐레이션을 공유해보세요.</p>
+        <div class="share__preview" id="share-preview"></div>
+        <div class="share__actions">
+          <button class="share__btn share__btn--kakao" type="button" id="share-kakao" aria-label="카카오로 공유">
+            <span class="share__btn-icon" aria-hidden="true">💬</span>
+            <span class="share__btn-label">카카오</span>
+          </button>
+          <button class="share__btn" type="button" id="share-link" aria-label="링크 복사">
+            <span class="share__btn-icon" aria-hidden="true">🔗</span>
+            <span class="share__btn-label">링크 복사</span>
+          </button>
+          <button class="share__btn" type="button" id="share-sns" aria-label="SNS 공유">
+            <span class="share__btn-icon" aria-hidden="true">📤</span>
+            <span class="share__btn-label">SNS 공유</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast (공통 persistent) -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  </div>
+
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>
